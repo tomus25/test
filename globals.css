@@ -1,0 +1,31 @@
+@import './lib/tokens.css';
+
+/* Variable fonts via next/font are used in layout; here we just set basics */
+:root{ color-scheme: dark light; }
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+body{ margin:0; background:var(--bg); color:var(--fg); font-feature-settings:"cv02","cv03","cv04","cv11"; }
+
+.btn{
+  @apply inline-flex items-center justify-center rounded-dna px-5 py-3 font-semibold transition transform active:scale-[.98] shadow-soft;
+  background: linear-gradient(90deg, var(--brandA), var(--brandB));
+  color: white;
+}
+.btn:hover{ filter: saturate(1.1) brightness(1.03); }
+.btn-ghost{ @apply inline-flex items-center px-5 py-3 rounded-dna; background: rgba(255,255,255,.06); backdrop-filter: blur(6px); }
+
+.card{ @apply rounded-dna p-6; background: rgba(255,255,255,.06); box-shadow: var(--shadow); }
+
+.section{ @apply max-w-6xl mx-auto px-6; }
+
+/* Type scale tweaks */
+.h0{ font-variation-settings: 'wght' 880, 'opsz' 40; font-size: clamp(2.6rem, 7vw, 4rem); line-height:1.05; }
+.h1{ font-variation-settings: 'wght' 780; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height:1.1; }
+.lead{ opacity:.9; font-size: clamp(1rem, 2.4vw, 1.25rem); }
+
+/* Form styles */
+.input{ @apply w-full rounded-dna px-4 py-3 bg-white/90 text-black placeholder-black/60; }
+.label{ @apply block mb-2 text-sm text-white/80; }
+
+footer a{ opacity:.8 }
+footer a:hover{ opacity:1 }
